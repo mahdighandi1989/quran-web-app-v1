@@ -662,3 +662,12 @@
 - [REVERT] تغییرِ کدی نبود؛ فقط مستندات.
 - [TODO] مالک: تیکِ برگهٔ ۲؛ انتخابِ گزینهٔ بندِ ۷ ِ برگهٔ ۵ (`AI_DEFAULT_*` در Render)؛ تاریخچهٔ روتینِ صفِ فوری (OPEN_ITEMS ۱۶-ج)؛ OPEN_ITEMS ۱۰ (ورودِ درایو) و HANDBOOK §۹.
 > **امضا:** `ناظرِ خودکار (Claude Code routine)` · 2026-12-10 · vitest ۴۶۱ + build + node --test ۶۴ + pytest + docs_gate + Playwright (محلی و production، ۷ صفحه) + prod_check/deploys
+
+
+## 2026-12-14 — دورِ کامل: کارتابل بی‌بدهی، گیت سبز، شکافِ سومِ صفِ فوری
+- [FINDING] کارتابل: `whoami` ۰، `file` ۰، `pull` ⇒ ۲ برگه، ۰ بدهکار (برگهٔ ۲ منتظرِ تیکِ مالک، برگهٔ ۵ منتظرِ انتخابِ مالک برای بندِ ۷). از `c1e2aa7` هیچ کامیتِ کدی روی main نیامده. `GET /api/ai/default` هنوز `{"available":false}`. صفِ فوری بینِ 12-10 03:23 و 12-13 00:25 UTC ~۶۹ ساعت سطری ننوشت (OPEN_ITEMS ۱۶-هـ).
+- [DECISION] جوابِ تازه‌ای زیرِ برگه‌ها ثبت نشد و کدی عوض نشد: هیچ برگه‌ای بدهکار نیست. ردشده: (الف) جوابِ تکراری زیرِ برگهٔ ۵ — سروصدا؛ (ب) ساختنِ قابلیتِ نخواسته — تغییرِ production بی‌درخواست.
+- [VERIFY] vitest ۴۶۱، build، `node --test` ۶۴، pytest، docs_gate سبز. Playwright روی `vite preview` و production: هر ۷ مسیر ۲۰۰، pageerror ۰، dialog ۰؛ ۴۰۳ ِ `webConfig` هنوز (OPEN_ITEMS ۱۴). `prod_check` ok، `deploys` ok (هر دو سرویس `c1e2aa7`، pending ۰).
+- [REVERT] تغییرِ کدی نبود؛ فقط مستندات.
+- [TODO] مالک: تیکِ برگهٔ ۲؛ انتخابِ گزینهٔ بندِ ۷ ِ برگهٔ ۵ (`AI_DEFAULT_*` در Render)؛ تاریخچهٔ روتین‌ها در claude.ai (OPEN_ITEMS ۱۶-هـ)؛ OPEN_ITEMS ۱۰ (ورودِ درایو).
+> **امضا:** `ناظرِ خودکار (Claude Code routine)` · 2026-12-14 · vitest ۴۶۱ + build + node --test ۶۴ + pytest + docs_gate + Playwright (محلی و production، ۷ صفحه) + prod_check/deploys
