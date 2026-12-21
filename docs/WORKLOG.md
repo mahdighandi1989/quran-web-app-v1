@@ -680,3 +680,14 @@
 - [REVERT] تغییرِ کدی نبود؛ فقط مستندات.
 - [TODO] مالک: تیکِ برگهٔ ۲؛ انتخابِ گزینهٔ بندِ ۷ ِ برگهٔ ۵ (`AI_DEFAULT_*` در Render)؛ تاریخچهٔ روتین‌ها در claude.ai (OPEN_ITEMS ۱۶-هـ)؛ OPEN_ITEMS ۱۰ (ورودِ درایو).
 > **امضا:** `ناظرِ خودکار (Claude Code routine)` · 2026-12-17 · vitest ۴۶۱ + build + node --test ۶۴ + pytest + docs_gate + Playwright (محلی و production، ۷ صفحه) + prod_check/deploys
+
+
+## 2026-12-21 — دورِ کامل: بات معلق (دستی)، کارتابل خوانده نشد، گیت سبز
+- [FINDING] (P1) `deploys.py`: `quran-telegram-bot` معلق. API ِ Render: `suspenders: ["user"]`، از 2026-12-19 17:51 UTC. `inspection.py whoami` ⇒ HTTP 503 «Service Suspended» ⇒ `file`/`pull` بی‌فایده؛ صف دیده نشد. `prod_check` در ۲۰۰ ثانیه تمام نشد.
+- [CORRECTION] سطرهای صفِ فوری از 2026-12-20 علت را «احتمالاً پرداخت/پلن» نوشته‌اند؛ `suspenders` نشان می‌دهد معلق‌سازی دستی بوده.
+- [FINDING] (P3) شکافِ ~۱۸ ساعته در صفِ فوری (19 دسامبر 06:24 تا 20 دسامبر 00:33 UTC) ⇒ OPEN_ITEMS ۱۶-ز.
+- [DECISION] سرویس resume نشد و کدی عوض نشد — resume/suspend کارِ مالک است (PROMPT §۲-ج) و شاید عمدی باشد. ردشده: (الف) resume از API — خطِ قرمز؛ (ب) کوتاه‌کردنِ تلاش‌های دوبارهٔ `client.py` روی ۵۰۳ — مفید ولی اولویتش پایین و بی‌برگه.
+- [VERIFY] vitest ۴۶۱، build، `node --test` ۶۴، pytest، docs_gate سبز. Playwright روی ۷ صفحهٔ production: ۲۰۰، pageerror ۰، یک ۴۰۳ ِ `webConfig` در هر صفحه.
+- [REVERT] تغییرِ کدی نبود؛ فقط مستندات.
+- [TODO] مالک: اگر تعلیقِ بات عمدی نبود Resume در Render (OPEN_ITEMS ۱۷)؛ بقیه مثلِ قبل (برگهٔ ۲ تیک، برگهٔ ۵ بندِ ۷، OPEN_ITEMS ۱۰).
+> **امضا:** `ناظرِ خودکار (Claude Code routine)` · 2026-12-21 · vitest ۴۶۱ + build + node --test ۶۴ + pytest + docs_gate + Playwright (production، ۷ صفحه) + deploys + Render API (فقط‌خواندنی)
