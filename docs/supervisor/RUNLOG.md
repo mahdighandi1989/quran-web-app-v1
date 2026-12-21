@@ -427,3 +427,4 @@
 - `ناظرِ خودکار (Claude Code routine)`
 - ⚡ 2026-12-21 03:33 UTC (07:33 دبی) · صفِ فوری v3 · برگه‌ها: — · انتشار: کدِ ۱: quran-telegram-bot همچنان معلق (suspended) — کارِ مالک در داشبوردِ Render · نتیجه: صف خوانده نشد (HTTP 503 Service Suspended) · کامیت: — · `ناظرِ خودکار (Claude Code routine)`
 - ⚡ 2026-12-21 06:36 UTC (10:36 دبی) · صفِ فوری v3 · برگه‌ها: — · انتشار: کدِ ۱: quran-telegram-bot همچنان معلق (suspended) — کارِ مالک در داشبوردِ Render · نتیجه: صف خوانده نشد (HTTP 503 Service Suspended؛ دو تلاش) · کامیت: — · `ناظرِ خودکار (Claude Code routine)`
+- ⚡ 2026-12-21 09:33 UTC (13:33 دبی) · صفِ فوری v3 · برگه‌ها: — · انتشار: کدِ ۱: quran-telegram-bot همچنان معلق (suspended) — کارِ مالک در داشبوردِ Render · نتیجه: صف خوانده نشد (HTTP 503 Service Suspended؛ file و urgent هر دو) · کامیت: — · `ناظرِ خودکار (Claude Code routine)`
