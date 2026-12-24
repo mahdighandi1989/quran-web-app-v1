@@ -456,3 +456,4 @@
 - گیت سبز (vitest ۴۶۱، node ۶۴، pytest، build، docs_gate). سایت: ۷ صفحهٔ production ۲۰۰، pageerror ۰؛ `/api/ai/default` بی‌پاسخ، ۴۰۳ ِ `webConfig` هنوز هست.
 - کرد: ابزارهای ناظر روی سرویسِ معلق فوری خطا می‌دهند (پیش‌تر ۲۰۰ ثانیه) و `prod_check` دیگر ۵۰۳ را نقصِ امنیتی نمی‌خواند.
 - ماند: Resume با مالک (OPEN_ITEMS ۱۷). روند: صفِ فوری از 12-21 منظم هر ۳ ساعت، همه بی‌دسترسی به صف.
+- ⚡ 2026-12-24 03:25 UTC (07:25 دبی) · صفِ فوری v3 · برگه‌ها: — · انتشار: کدِ ۱: quran-telegram-bot همچنان معلق (suspended، suspenders: user) — کارِ مالک در داشبوردِ Render · نتیجه: صف خوانده نشد (file/urgent: HTTP 503 Service Suspended، تکرار پس از ۶۰ ثانیه هم ۳) · کامیت: — · `ناظرِ خودکار (Claude Code routine)`
