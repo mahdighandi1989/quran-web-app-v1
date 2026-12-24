@@ -85,7 +85,9 @@ def check() -> dict:
                                            "created": effective.get("createdAt")},
                "live_commit": (live.get("commit") or {}).get("id", "")[:7] if live else None}
         if s.get("suspended") == "suspended":
-            report["problems"].append({"p": "P1", "service": name, "what": "سرویس معلق (suspended) است — احتمالاً پرداخت/پلن؛ کارِ مالک در داشبورد"})
+            by = s.get("suspenders") or []
+            why = "دستی از حسابِ مالک (suspenders: user)" if "user" in by else f"suspenders: {', '.join(map(str, by)) or 'نامعلوم'}"
+            report["problems"].append({"p": "P1", "service": name, "what": f"سرویس معلق (suspended) است — {why}؛ کارِ مالک در داشبورد"})
         if effective is not None:
             st = effective["status"]
             if st in FAILED or st == "canceled":

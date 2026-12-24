@@ -691,3 +691,14 @@
 - [REVERT] تغییرِ کدی نبود؛ فقط مستندات.
 - [TODO] مالک: اگر تعلیقِ بات عمدی نبود Resume در Render (OPEN_ITEMS ۱۷)؛ بقیه مثلِ قبل (برگهٔ ۲ تیک، برگهٔ ۵ بندِ ۷، OPEN_ITEMS ۱۰).
 > **امضا:** `ناظرِ خودکار (Claude Code routine)` · 2026-12-21 · vitest ۴۶۱ + build + node --test ۶۴ + pytest + docs_gate + Playwright (production، ۷ صفحه) + deploys + Render API (فقط‌خواندنی)
+
+
+## 2026-12-24 — دورِ کامل: بات همچنان معلق، کارتابل خوانده نشد؛ ابزارهای ناظر روی سرویسِ معلق فوری و درست جواب می‌دهند
+- [FINDING] (P1) `quran-telegram-bot` از 2026-12-19 17:51 UTC معلق است؛ رویدادِ Render: `suspender_added`، actor = User (حسابِ مالک). `whoami`/`file`/`pull` ⇒ کدِ ۳؛ صف دیده نشد. سایت سالم است ولی `/api/ai/default` در هر ۷ صفحه شکست می‌خورد.
+- [FINDING] (P3) `client.py` روی ۵۰۳ ِ سرویسِ معلق مثلِ «شروعِ سرد» ۵ بار تلاش می‌کرد (۲۰۰ ثانیه خواب)؛ timeoutهای صفِ فوری از ۲۰ دسامبر و ناتمام‌ماندنِ `prod_check` از همین بود. وقتی `prod_check` تا آخر رفت، ۵۰۳ را به‌غلط P1 ِ «وبهوک بدونِ secret پذیرفته شد» و «SSRF» خواند.
+- [CHANGE] `client.py`: هدرِ `x-render-routing: suspend*` یا صفحهٔ «Service Suspended» ⇒ خطای فوری با گامِ مالک؛ ۵۰۳ ِ دیگر مثلِ قبل دوباره تلاش می‌شود. `prod_check.py`: پاسخِ ۵xx در دو سنجشِ امنیتی ⇒ P2 «سنجیده نشد». `deploys.py`: به‌جای «احتمالاً پرداخت/پلن»، `suspenders` ِ واقعی.
+- [DECISION] سرویس resume نشد: PROMPT §۲-ج منع کرده و تعلیق شاید عمدی باشد. ردشده: کوتاه‌کردنِ کلِ تلاش‌های دوباره — شروعِ سردِ واقعی را می‌شکست.
+- [VERIFY] production: `whoami`/`file`/`pull` در ۱ تا ۲ ثانیه کدِ ۳، `prod_check` در ۷ ثانیه (پیش‌تر >۱۰۰). تست‌های تازه در `tests/` برای معلق/شروعِ سرد/۵xx/`suspenders`. vitest ۴۶۱، build، `node --test` ۶۴، pytest، docs_gate سبز. Playwright روی ۷ صفحهٔ production و محلی: ۲۰۰، pageerror ۰، dialog ۰.
+- [REVERT] `git revert` ِ همین کامیت؛ فقط ابزارِ ناظر، نه کدِ برنامه.
+- [TODO] مالک: اگر تعلیق عمدی نبود Resume (OPEN_ITEMS ۱۷)؛ اگر عمدی است، روتین‌ها را متوقف کند. سنجش‌نشده تا resume: برگه‌ها، وبهوک، پراکسیِ AI.
+> **امضا:** `ناظرِ خودکار (Claude Code routine)` · 2026-12-24 · vitest ۴۶۱ + build + node --test ۶۴ + pytest + docs_gate + Playwright (محلی و production، ۷ صفحه) + اجرای ابزارها روی production

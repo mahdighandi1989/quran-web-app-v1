@@ -449,3 +449,10 @@
 - ⚡ 2026-12-23 18:30 UTC (22:30 دبی) · صفِ فوری v3 · برگه‌ها: — · انتشار: کدِ ۱: quran-telegram-bot همچنان معلق (suspended) — کارِ مالک در داشبوردِ Render · نتیجه: صف خوانده نشد (file: HTTP 503 Service Suspended؛ urgent دو بار بی‌پاسخ تا timeout) · کامیت: — · `ناظرِ خودکار (Claude Code routine)`
 - ⚡ 2026-12-23 21:32 UTC (01:32 دبی) · صفِ فوری v3 · برگه‌ها: — · انتشار: کدِ ۱: quran-telegram-bot همچنان معلق (suspended) — کارِ مالک در داشبوردِ Render · نتیجه: صف خوانده نشد (urgent و file: HTTP 503 Service Suspended؛ تلاشِ دوم بی‌پاسخ تا timeout) · کامیت: — · `ناظرِ خودکار (Claude Code routine)`
 - ⚡ 2026-12-24 00:29 UTC (04:29 دبی) · صفِ فوری v3 · برگه‌ها: — · انتشار: کدِ ۱: quran-telegram-bot همچنان معلق (suspended) — کارِ مالک در داشبوردِ Render · نتیجه: صف خوانده نشد (file: HTTP 503 Service Suspended؛ urgent بی‌پاسخ تا timeout) · کامیت: — · `ناظرِ خودکار (Claude Code routine)`
+
+
+## 2026-12-24 00:47 UTC — دورِ کامل (PROMPT v4) · `ناظرِ خودکار (Claude Code routine)`
+- وضعیت: **قرمز** — `quran-telegram-bot` از 2026-12-19 17:51 UTC دستی معلق است؛ صف خوانده نشد (`whoami`/`file`/`pull` کدِ ۳)؛ برگه‌ای جواب داده نشد.
+- گیت سبز (vitest ۴۶۱، node ۶۴، pytest، build، docs_gate). سایت: ۷ صفحهٔ production ۲۰۰، pageerror ۰؛ `/api/ai/default` بی‌پاسخ، ۴۰۳ ِ `webConfig` هنوز هست.
+- کرد: ابزارهای ناظر روی سرویسِ معلق فوری خطا می‌دهند (پیش‌تر ۲۰۰ ثانیه) و `prod_check` دیگر ۵۰۳ را نقصِ امنیتی نمی‌خواند.
+- ماند: Resume با مالک (OPEN_ITEMS ۱۷). روند: صفِ فوری از 12-21 منظم هر ۳ ساعت، همه بی‌دسترسی به صف.

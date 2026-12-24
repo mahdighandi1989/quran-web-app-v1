@@ -78,12 +78,16 @@ def main() -> int:
                 bad("P2", "SUPERVISOR_PASSWORD روی سرورِ بات تنظیم نیست")
         s6, _, _ = http(bot + "/webhook", data=b"{}", headers={"Content-Type": "application/json"}, method="POST")
         res["checks"]["webhook_unsigned"] = {"status": s6}
-        if s6 != 401:
+        if s6 >= 500:  # no answer from the app ⇒ the guard was not measured; that is not «open»
+            bad("P2", f"امضای وبهوکِ تلگرام سنجیده نشد (HTTP {s6})")
+        elif s6 != 401:
             bad("P1", f"وبهوکِ تلگرام بدونِ secret پذیرفته شد (HTTP {s6})")
         body = json.dumps({"provider": {"id": "x", "kind": "openai", "baseUrl": "http://169.254.169.254/latest"}, "model": "m", "key": "k", "prompt": "hi"}).encode()
         s7, b7, _ = http(bot + "/api/ai/proxy", data=body, headers={"Content-Type": "application/json"}, method="POST")
         res["checks"]["ai_proxy_ssrf"] = {"status": s7, "body": b7[:160].decode("utf-8", "replace")}
-        if s7 not in (400, 403):
+        if s7 >= 500:
+            bad("P2", f"نگهبانِ SSRF ِ پراکسیِ AI سنجیده نشد (HTTP {s7})")
+        elif s7 not in (400, 403):
             bad("P1", f"پراکسیِ AI آدرسِ داخلی را رد نکرد (HTTP {s7}) — SSRF")
     except SupervisorError as e:
         print(json.dumps({"ok": None, "error": str(e)}, ensure_ascii=False))

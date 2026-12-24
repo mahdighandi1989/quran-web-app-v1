@@ -81,6 +81,11 @@ def _detail(raw: bytes) -> str:
         return str(raw[:200])
 
 
+def _is_suspended(raw: bytes, headers: dict) -> bool:
+    routing = next((v for k, v in headers.items() if k.lower() == "x-render-routing"), "")
+    return routing.lower().startswith("suspend") or b"<title>Service Suspended</title>" in raw
+
+
 class Client:
     def __init__(self) -> None:
         self.base = (os.getenv("QS_API_BASE") or "").strip().rstrip("/")
@@ -118,13 +123,16 @@ class Client:
             return self.token
         body = json.dumps({"password": self._password}).encode()
         for attempt in range(5):  # a cold Render instance can take a while to wake
-            st, raw, _ = http(f"{self.base}/api/inspection/supervisor/login", data=body,
-                              headers={"Content-Type": "application/json"}, method="POST")
+            st, raw, hdrs = http(f"{self.base}/api/inspection/supervisor/login", data=body,
+                                 headers={"Content-Type": "application/json"}, method="POST")
             if st == 200:
                 self.token = (json.loads(raw) or {}).get("token") or ""
                 if not self.token:
                     raise SupervisorError("سرور توکنی برنگرداند")
                 return self.token
+            if st == 503 and _is_suspended(raw, hdrs):  # not a cold start: waiting (200 s) cannot help
+                raise SupervisorError("سرویسِ بات در Render معلق است (HTTP 503 Service Suspended) — صف خوانده نشد؛ "
+                                      "کارِ مالک: Render › quran-telegram-bot › Resume Service")
             if st in (404, 502, 503, 504) and attempt < 4:
                 # 404 = an older deploy without the inspection API, or still deploying
                 import time  # noqa: PLC0415

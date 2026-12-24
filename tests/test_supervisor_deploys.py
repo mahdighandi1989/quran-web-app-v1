@@ -34,3 +34,17 @@ def test_full_clone_still_reports_pending_commits(monkeypatch):
     monkeypatch.setattr(deploys, "_pending", lambda paths, since: ["f" * 40])
     rep = deploys.check()
     assert any(p["p"] == "P2" and "منتشر نشده" in p["what"] for p in rep["problems"])
+
+
+def test_suspended_service_names_who_suspended_it(monkeypatch):
+    base = _fake_render()
+
+    def get(path):
+        out = base(path)
+        if isinstance(out, dict):
+            out.update(suspended="suspended", suspenders=["user"])
+        return out
+    monkeypatch.setattr(deploys, "render_get", get)
+    monkeypatch.setattr(deploys, "_shallow", lambda: True)
+    whats = [p["what"] for p in deploys.check()["problems"] if "suspended" in p["what"]]
+    assert whats and all("دستی" in w and "پرداخت" not in w for w in whats)
