@@ -712,4 +712,5 @@
 - [VERIFY] vitest ۴۶۱، build، `node --test` ۶۴، pytest، docs_gate سبز. Playwright (پیش از این تغییر) روی ۷ صفحهٔ محلی و production: ۲۰۰، pageerror ۰، dialog ۰؛ ۴۰۳ ِ `webConfig` هنوز هست.
 - [REVERT] `git revert` ِ همین کامیت.
 - [TODO] مالک: اگر تعلیق عمدی نبود Resume (OPEN_ITEMS ۱۷-ج)؛ اگر عمدی است، روتین‌ها را متوقف کند. باقی مثلِ قبل (برگهٔ ۲ تیک، برگهٔ ۵ بندِ ۷).
+- [CORRECTION] در [FINDING] ِ دومِ همین بخش «صفحهٔ گزارش» غلط است؛ ویژگیِ تکراری روی `PracticePageTab` (تبِ «حفظ») بود.
 > **امضا:** `ناظرِ خودکار (Claude Code routine)` · 2026-12-28 · vitest ۴۶۱ + build + node --test ۶۴ + pytest + docs_gate + Playwright (محلی و production، ۷ صفحه) + prod_check/deploys
