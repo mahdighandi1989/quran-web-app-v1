@@ -702,3 +702,14 @@
 - [REVERT] `git revert` ِ همین کامیت؛ فقط ابزارِ ناظر، نه کدِ برنامه.
 - [TODO] مالک: اگر تعلیق عمدی نبود Resume (OPEN_ITEMS ۱۷)؛ اگر عمدی است، روتین‌ها را متوقف کند. سنجش‌نشده تا resume: برگه‌ها، وبهوک، پراکسیِ AI.
 > **امضا:** `ناظرِ خودکار (Claude Code routine)` · 2026-12-24 · vitest ۴۶۱ + build + node --test ۶۴ + pytest + docs_gate + Playwright (محلی و production، ۷ صفحه) + اجرای ابزارها روی production
+
+
+## 2026-12-28 — دورِ کامل: بات هنوز معلق، کارتابل خوانده نشد؛ هشدارِ build ِ ویژگیِ تکراری رفع شد
+- [FINDING] (P1) `quran-telegram-bot` از 2026-12-19 17:51 UTC معلق است (`suspenders: ["user"]`). `whoami`/`file`/`pull` ⇒ کدِ ۳؛ صف دیده نشد. `prod_check` و `deploys` کدِ ۱ به همین علت؛ وبهوک و نگهبانِ SSRF سنجیده نشدند.
+- [FINDING] (P3) build و vitest هشدارِ «Duplicate "surahMap" attribute in JSX element» می‌دادند: `src/App.jsx` همان مقدار را دو بار به صفحهٔ گزارش می‌داد.
+- [CHANGE] `src/App.jsx`: ویژگیِ تکراری حذف شد؛ مقدار یکی بود، پس رفتار عوض نمی‌شود.
+- [DECISION] سرویس resume نشد: PROMPT §۲-ج منع کرده و تعلیق شاید عمدی باشد. ردشده: ساختنِ قابلیتِ تازه بی‌دیدنِ صف — تغییرِ production بی‌درخواست.
+- [VERIFY] vitest ۴۶۱، build، `node --test` ۶۴، pytest، docs_gate سبز. Playwright (پیش از این تغییر) روی ۷ صفحهٔ محلی و production: ۲۰۰، pageerror ۰، dialog ۰؛ ۴۰۳ ِ `webConfig` هنوز هست.
+- [REVERT] `git revert` ِ همین کامیت.
+- [TODO] مالک: اگر تعلیق عمدی نبود Resume (OPEN_ITEMS ۱۷-ج)؛ اگر عمدی است، روتین‌ها را متوقف کند. باقی مثلِ قبل (برگهٔ ۲ تیک، برگهٔ ۵ بندِ ۷).
+> **امضا:** `ناظرِ خودکار (Claude Code routine)` · 2026-12-28 · vitest ۴۶۱ + build + node --test ۶۴ + pytest + docs_gate + Playwright (محلی و production، ۷ صفحه) + prod_check/deploys

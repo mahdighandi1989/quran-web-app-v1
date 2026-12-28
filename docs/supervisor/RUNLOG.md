@@ -487,3 +487,9 @@
 - ⚡ 2026-12-27 18:25 UTC (22:25 دبی) · صفِ فوری v3 · برگه‌ها: — · انتشار: کدِ ۱: quran-telegram-bot همچنان معلق (suspended، suspenders: user) — کارِ مالک در داشبوردِ Render · نتیجه: صف خوانده نشد (file/urgent: HTTP 503 Service Suspended، تکرار پس از ۶۰ ثانیه هم ۳) · کامیت: — · `ناظرِ خودکار (Claude Code routine)`
 - ⚡ 2026-12-27 21:25 UTC (01:25 دبی) · صفِ فوری v3 · برگه‌ها: — · انتشار: کدِ ۱: quran-telegram-bot همچنان معلق (suspended، suspenders: user) — کارِ مالک در داشبوردِ Render · نتیجه: صف خوانده نشد (file/urgent: HTTP 503 Service Suspended، تکرار پس از ۶۰ ثانیه هم ۳) · کامیت: — · `ناظرِ خودکار (Claude Code routine)`
 - ⚡ 2026-12-28 00:25 UTC (04:25 دبی) · صفِ فوری v3 · برگه‌ها: — · انتشار: کدِ ۱: quran-telegram-bot همچنان معلق (suspended، suspenders: user) — کارِ مالک در داشبوردِ Render · نتیجه: صف خوانده نشد (file/urgent: HTTP 503 Service Suspended، تکرار پس از ۶۰ ثانیه هم ۳) · کامیت: — · `ناظرِ خودکار (Claude Code routine)`
+
+## 2026-12-28 00:47 UTC — دورِ کامل (PROMPT v4) · `ناظرِ خودکار (Claude Code routine)`
+- وضعیت: **قرمز** — `quran-telegram-bot` از 2026-12-19 17:51 UTC دستی معلق است (روزِ نهم)؛ `whoami`/`file`/`pull` کدِ ۳؛ صف خوانده نشد، برگه‌ای جواب داده نشد.
+- گیت سبز (vitest ۴۶۱، node ۶۴، pytest، build، docs_gate). ۷ صفحهٔ محلی و production: ۲۰۰، pageerror ۰، dialog ۰؛ `/api/ai/default` شکست می‌خورد، ۴۰۳ ِ `webConfig` هنوز هست.
+- کرد: ویژگیِ تکراریِ `surahMap` در `src/App.jsx` حذف شد (هشدارِ build؛ بی‌تغییرِ رفتار).
+- ماند: Resume با مالک (OPEN_ITEMS ۱۷-ج). روند: مثلِ 12-24، بی‌بهبود در بات.

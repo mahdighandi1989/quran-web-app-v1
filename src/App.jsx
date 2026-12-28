@@ -2481,7 +2481,6 @@ export default function App(){
                 hifzPage={hifzPage}
                 setHifzPage={setHifzPage}
                 onPracticeWrong={startTestFromReport}
-                surahMap={surahMap}
                 isDatasetLoaded={dataset && dataset.length > 0}
                 theme={settings.hifzTheme}
                 flaggedAyahs={flaggedAyahs}
