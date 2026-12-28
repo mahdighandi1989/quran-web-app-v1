@@ -493,3 +493,4 @@
 - گیت سبز (vitest ۴۶۱، node ۶۴، pytest، build، docs_gate). ۷ صفحهٔ محلی و production: ۲۰۰، pageerror ۰، dialog ۰؛ `/api/ai/default` شکست می‌خورد، ۴۰۳ ِ `webConfig` هنوز هست.
 - کرد: ویژگیِ تکراریِ `surahMap` در `src/App.jsx` حذف شد (هشدارِ build؛ بی‌تغییرِ رفتار).
 - ماند: Resume با مالک (OPEN_ITEMS ۱۷-ج). روند: مثلِ 12-24، بی‌بهبود در بات.
+- ⚡ 2026-12-28 03:25 UTC (07:25 دبی) · صفِ فوری v3 · برگه‌ها: — · انتشار: کدِ ۱: quran-telegram-bot همچنان معلق (suspended، suspenders: user) — کارِ مالک در داشبوردِ Render · نتیجه: صف خوانده نشد (file/urgent: HTTP 503 Service Suspended، تکرار پس از ۶۰ ثانیه هم ۳) · کامیت: — · `ناظرِ خودکار (Claude Code routine)`
