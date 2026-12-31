@@ -714,3 +714,12 @@
 - [TODO] مالک: اگر تعلیق عمدی نبود Resume (OPEN_ITEMS ۱۷-ج)؛ اگر عمدی است، روتین‌ها را متوقف کند. باقی مثلِ قبل (برگهٔ ۲ تیک، برگهٔ ۵ بندِ ۷).
 - [CORRECTION] در [FINDING] ِ دومِ همین بخش «صفحهٔ گزارش» غلط است؛ ویژگیِ تکراری روی `PracticePageTab` (تبِ «حفظ») بود.
 > **امضا:** `ناظرِ خودکار (Claude Code routine)` · 2026-12-28 · vitest ۴۶۱ + build + node --test ۶۴ + pytest + docs_gate + Playwright (محلی و production، ۷ صفحه) + prod_check/deploys
+
+
+## 2026-12-31 — دورِ کامل: بات هنوز معلق، کارتابل خوانده نشد؛ سایت سالم، گیت سبز
+- [FINDING] (P1) `quran-telegram-bot` از 2026-12-19 17:51 UTC معلق است (`suspenders: ["user"]`). `whoami`/`file`/`pull` ⇒ کدِ ۳؛ صف دیده نشد. `prod_check` و `deploys` کدِ ۱ به همین علت؛ وبهوک و نگهبانِ SSRF سنجیده نشدند.
+- [DECISION] سرویس resume نشد: PROMPT §۲-ج منع کرده و تعلیق شاید عمدی باشد. کدی عوض نشد. ردشده: ساختنِ قابلیتِ تازه بی‌دیدنِ صف — تغییرِ production بی‌درخواست.
+- [VERIFY] vitest ۴۶۱، build، `node --test` ۶۴، pytest، docs_gate سبز. Playwright روی ۷ صفحهٔ محلی و production: ۲۰۰، pageerror ۰، dialog ۰؛ ۴۰۳ ِ `webConfig` هنوز هست. سایت روی `4484621`، pending ۰.
+- [REVERT] تغییرِ کدی نبود؛ فقط مستندات.
+- [TODO] مالک: اگر تعلیق عمدی نبود Resume (OPEN_ITEMS ۱۷-د)؛ اگر عمدی است، روتین‌ها را متوقف کند. باقی مثلِ قبل (برگهٔ ۲ تیک، برگهٔ ۵ بندِ ۷).
+> **امضا:** `ناظرِ خودکار (Claude Code routine)` · 2026-12-31 · vitest ۴۶۱ + build + node --test ۶۴ + pytest + docs_gate + Playwright (محلی و production، ۷ صفحه) + prod_check/deploys
